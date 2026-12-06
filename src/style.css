@@ -259,3 +259,7 @@ footer{background:#f5f2ea;border-color:var(--line);color:#758077}
 
 /* Keep the brand name in natural title case */
 .topbar #brand-name{text-transform:none;font-variant:normal;letter-spacing:.01em}
+
+
+/* Keep the mixed-case header wordmark upright, not italic */
+.topbar #brand-name{font-style:normal}
