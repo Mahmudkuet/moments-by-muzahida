@@ -80,6 +80,22 @@ function stepLightbox(d) {
   if (photos.length) openLightbox((currentIndex + d + photos.length) % photos.length);
 }
 
+/* Touch swipe navigation for the full-screen photo viewer */
+let touchStartX = 0;
+let touchStartY = 0;
+$("lightbox").addEventListener("touchstart", e => {
+  if (!e.touches || e.touches.length !== 1) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+$("lightbox").addEventListener("touchend", e => {
+  if (!e.changedTouches || e.changedTouches.length !== 1) return;
+  const deltaX = e.changedTouches[0].clientX - touchStartX;
+  const deltaY = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(deltaX) < 55 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+  stepLightbox(deltaX < 0 ? 1 : -1);
+}, { passive: true });
+
 $("lightbox-close").addEventListener("click", closeLightbox);
 $("lightbox-prev").addEventListener("click", () => stepLightbox(-1));
 $("lightbox-next").addEventListener("click", () => stepLightbox(1));
