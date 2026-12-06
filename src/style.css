@@ -268,3 +268,8 @@ footer{background:#f5f2ea;border-color:var(--line);color:#758077}
 /* Slightly reduce the hero journal eyebrow label */
 .hero > .eyebrow{font-size:8px;letter-spacing:.21em}
 @media(max-width:700px){.hero > .eyebrow{font-size:7.5px;letter-spacing:.18em}}
+
+
+/* Make the About section eyebrow a little smaller */
+.about > .eyebrow{font-size:7.5px;letter-spacing:.18em}
+@media(max-width:700px){.about > .eyebrow{font-size:7px;letter-spacing:.16em}}
