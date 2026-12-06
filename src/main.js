@@ -143,69 +143,72 @@ async function deletePhoto(id, path) {
   await loadAdminPhotos();
 }
 
-$("login-form").addEventListener("submit", async e => {
-  e.preventDefault();
-  message("login-message", "Signing in…");
-  const { error } = await supabase.auth.signInWithPassword({
-    email: $("email").value,
-    password: $("password").value
+if (isAdminPage) {
+  $("login-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    message("login-message", "Signing in…");
+    const { error } = await supabase.auth.signInWithPassword({
+      email: $("email").value,
+      password: $("password").value
+    });
+    if (error) {
+      message("login-message", error.message, true);
+      return;
+    }
+    message("login-message", "");
+    await refreshSession();
   });
-  if (error) {
-    message("login-message", error.message, true);
-    return;
-  }
-  message("login-message", "");
-  await refreshSession();
-});
-
-$("sign-out").addEventListener("click", async () => {
-  await supabase.auth.signOut();
-  await refreshSession();
-});
-
-$("upload-form").addEventListener("submit", async e => {
-  e.preventDefault();
-  const files = [...$("photo-file").files];
-  const caption = $("caption").value.trim();
-  const button = $("upload-button");
-  if (!files.length) return;
-
-  button.disabled = true;
-  for (let i = 0; i < files.length; i++) {
-    const file = files[i];
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 10 * 1024 * 1024) {
-      message("upload-message", "Please choose JPG, PNG or WebP images under 10 MB.", true);
-      button.disabled = false;
-      return;
+  
+  $("sign-out").addEventListener("click", async () => {
+    await supabase.auth.signOut();
+    await refreshSession();
+  });
+  
+  $("upload-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const files = [...$("photo-file").files];
+    const caption = $("caption").value.trim();
+    const button = $("upload-button");
+    if (!files.length) return;
+  
+    button.disabled = true;
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 10 * 1024 * 1024) {
+        message("upload-message", "Please choose JPG, PNG or WebP images under 10 MB.", true);
+        button.disabled = false;
+        return;
+      }
+  
+      message("upload-message", "Uploading " + (i + 1) + " of " + files.length + "…");
+      const ext = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      const path = crypto.randomUUID() + "." + ext;
+      const { error: storageError } = await supabase.storage
+        .from("portfolio-photos")
+        .upload(path, file, { contentType: file.type, upsert: false });
+  
+      if (storageError) {
+        message("upload-message", storageError.message, true);
+        button.disabled = false;
+        return;
+      }
+  
+      const { error: dbError } = await supabase.from("photos").insert({ caption, storage_path: path });
+      if (dbError) {
+        await supabase.storage.from("portfolio-photos").remove([path]);
+        message("upload-message", dbError.message, true);
+        button.disabled = false;
+        return;
+      }
     }
-
-    message("upload-message", "Uploading " + (i + 1) + " of " + files.length + "…");
-    const ext = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-    const path = crypto.randomUUID() + "." + ext;
-    const { error: storageError } = await supabase.storage
-      .from("portfolio-photos")
-      .upload(path, file, { contentType: file.type, upsert: false });
-
-    if (storageError) {
-      message("upload-message", storageError.message, true);
-      button.disabled = false;
-      return;
-    }
-
-    const { error: dbError } = await supabase.from("photos").insert({ caption, storage_path: path });
-    if (dbError) {
-      await supabase.storage.from("portfolio-photos").remove([path]);
-      message("upload-message", dbError.message, true);
-      button.disabled = false;
-      return;
-    }
-  }
-
-  $("upload-form").reset();
-  message("upload-message", files.length + " photo(s) published successfully.");
-  await loadAdminPhotos();
-  button.disabled = false;
-});
+  
+    $("upload-form").reset();
+    message("upload-message", files.length + " photo(s) published successfully.");
+    await loadAdminPhotos();
+    button.disabled = false;
+  });
+  
+}
 
 if (isAdminPage) {
   refreshSession();
