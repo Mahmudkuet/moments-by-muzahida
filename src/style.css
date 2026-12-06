@@ -134,3 +134,9 @@ footer{background:#f5f2ea;border-color:var(--line);color:#758077}
  .photo-caption{font-size:9px;padding:28px 9px 9px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* Slightly smaller, more understated hero headline */
+.hero h1{font-size:clamp(46px,6.2vw,78px);line-height:1.08;letter-spacing:-.045em}
+@media(max-width:700px){.hero h1{font-size:clamp(42px,9.5vw,60px);line-height:1.08}}
+@media(max-width:380px){.hero h1{font-size:clamp(38px,9vw,48px)}}
