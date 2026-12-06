@@ -166,3 +166,12 @@ footer{background:#f5f2ea;border-color:var(--line);color:#758077}
  .hero:after{width:78vw;height:96vw;top:28px;opacity:.42}
  .hero-stamp{bottom:26px;width:64px;height:64px}
 }
+
+
+/* Mobile gallery: display one photograph per row */
+@media(max-width:700px){
+ .gallery-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+ .photo-card,.photo-card:nth-child(3n+2),.photo-card:nth-child(even){margin-top:0;aspect-ratio:4/5;min-height:0;width:100%}
+ .photo-card img{width:100%;height:100%;object-fit:cover}
+ .photo-caption{padding:42px 16px 15px;font-size:11px}
+}
