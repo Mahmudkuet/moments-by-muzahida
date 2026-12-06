@@ -220,3 +220,9 @@ footer{background:#f5f2ea;border-color:var(--line);color:#758077}
 .hero:after{display:none}
 .topbar .brand-logo{display:block;visibility:visible;opacity:1;width:76px;height:82px;object-fit:contain}
 @media(max-width:700px){.hero:after{display:none}.topbar .brand-logo{width:66px;height:72px}}
+
+/* Place the full brand logo in the desktop hero, never in the header */
+.topbar .brand-logo{display:none!important}
+.hero{position:relative}
+.hero-logo{position:absolute;display:block;width:clamp(190px,22vw,285px);height:auto;right:15vw;top:50%;transform:translateY(-50%);object-fit:contain;z-index:1}
+@media(max-width:700px){.hero-logo{display:none}}
