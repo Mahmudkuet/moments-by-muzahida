@@ -1,29 +1,217 @@
 import { createClient } from "@supabase/supabase-js";
 import { SUPABASE_URL, SUPABASE_ANON_KEY, SITE_TITLE } from "./config.js";
+
 const $ = id => document.getElementById(id);
-$("brand-name").textContent=SITE_TITLE;$("footer-name").textContent=SITE_TITLE;document.title=SITE_TITLE+" — Photography Portfolio";$("year").textContent=new Date().getFullYear();
-const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);let photos=[],currentIndex=0;
-function message(id,text,error=false){const el=$(id);el.textContent=text;el.classList.toggle("error",error)}
-function showModal(){$("admin-modal").classList.add("open");$("admin-modal").setAttribute("aria-hidden","false")}
-function closeModal(){$("admin-modal").classList.remove("open");$("admin-modal").setAttribute("aria-hidden","true")}
-$("admin-open").addEventListener("click",async()=>{showModal();await refreshSession()});
-document.querySelectorAll("[data-close]").forEach(el=>el.addEventListener("click",closeModal));
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeLightbox()}});
-function publicUrl(path){return supabase.storage.from("portfolio-photos").getPublicUrl(path).data.publicUrl}
-function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function loadPhotos(){const {data,error}=await supabase.from("photos").select("id,caption,storage_path,created_at").order("created_at",{ascending:false});if(error){$("gallery-grid").innerHTML='<div class="setup-notice">Could not load gallery: '+escapeHtml(error.message)+'</div>';return}photos=data||[];renderGallery()}
-function renderGallery(){$("photo-count").textContent=photos.length+" photograph"+(photos.length===1?"":"s");$("empty-state").hidden=photos.length!==0;$("gallery-grid").innerHTML=photos.map((p,i)=>'<button class="photo-card" data-photo="'+i+'" aria-label="Open photograph"><img src="'+publicUrl(p.storage_path)+'" alt="'+escapeHtml(p.caption||"Portfolio photograph")+'" loading="lazy"><span class="photo-caption">'+escapeHtml(p.caption||"Untitled")+'</span></button>').join("");document.querySelectorAll("[data-photo]").forEach(el=>el.addEventListener("click",()=>openLightbox(Number(el.dataset.photo))))}
-function openLightbox(i){if(!photos.length)return;currentIndex=i;const p=photos[i];$("lightbox-image").src=publicUrl(p.storage_path);$("lightbox-image").alt=p.caption||"Portfolio photograph";$("lightbox-caption").textContent=p.caption||"";$("lightbox").classList.add("open");$("lightbox").setAttribute("aria-hidden","false")}
-function closeLightbox(){$("lightbox").classList.remove("open");$("lightbox").setAttribute("aria-hidden","true")}
-function stepLightbox(d){if(photos.length)openLightbox((currentIndex+d+photos.length)%photos.length)}
-$("lightbox-close").addEventListener("click",closeLightbox);$("lightbox-prev").addEventListener("click",()=>stepLightbox(-1));$("lightbox-next").addEventListener("click",()=>stepLightbox(1));$("lightbox").addEventListener("click",e=>{if(e.target===$("lightbox"))closeLightbox()});
-async function refreshSession(){const {data:{session}}=await supabase.auth.getSession();$("login-view").hidden=!!session;$("dashboard-view").hidden=!session;if(session){$("signed-in-as").textContent=session.user.email;await loadAdminPhotos()}}
-$("login-form").addEventListener("submit",async e=>{e.preventDefault();message("login-message","Signing in…");const {error}=await supabase.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error){message("login-message",error.message,true);return}message("login-message","");await refreshSession()});
-$("sign-out").addEventListener("click",async()=>{await supabase.auth.signOut();await refreshSession()});
-supabase.auth.onAuthStateChange(() => {
-  setTimeout(() => refreshSession(), 0);
+const isAdminPage = window.location.pathname.replace(/\/$/, "") === "/admin";
+document.body.classList.toggle("admin-route", isAdminPage);
+
+document.title = isAdminPage ? SITE_TITLE + " — Admin" : SITE_TITLE + " — Photography Portfolio";
+if ($("brand-name")) $("brand-name").textContent = SITE_TITLE;
+if ($("footer-name")) $("footer-name").textContent = SITE_TITLE;
+if ($("year")) $("year").textContent = new Date().getFullYear();
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let photos = [];
+let currentIndex = 0;
+
+function message(id, text, error = false) {
+  const el = $(id);
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle("error", error);
+}
+
+function publicUrl(path) {
+  return supabase.storage.from("portfolio-photos").getPublicUrl(path).data.publicUrl;
+}
+
+function escapeHtml(s = "") {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+async function loadPhotos() {
+  const { data, error } = await supabase
+    .from("photos")
+    .select("id,caption,storage_path,created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    $("gallery-grid").innerHTML = '<div class="setup-notice">Could not load gallery: ' + escapeHtml(error.message) + '</div>';
+    return;
+  }
+  photos = data || [];
+  renderGallery();
+}
+
+function renderGallery() {
+  $("photo-count").textContent = photos.length + " photograph" + (photos.length === 1 ? "" : "s");
+  $("empty-state").hidden = photos.length !== 0;
+  $("gallery-grid").innerHTML = photos.map((p, i) =>
+    '<button class="photo-card" data-photo="' + i + '" aria-label="Open photograph"><img src="' +
+    publicUrl(p.storage_path) + '" alt="' + escapeHtml(p.caption || "Portfolio photograph") +
+    '" loading="lazy"><span class="photo-caption">' + escapeHtml(p.caption || "Untitled") +
+    '</span></button>'
+  ).join("");
+
+  document.querySelectorAll("[data-photo]").forEach(el =>
+    el.addEventListener("click", () => openLightbox(Number(el.dataset.photo)))
+  );
+}
+
+function openLightbox(i) {
+  if (!photos.length) return;
+  currentIndex = i;
+  const p = photos[i];
+  $("lightbox-image").src = publicUrl(p.storage_path);
+  $("lightbox-image").alt = p.caption || "Portfolio photograph";
+  $("lightbox-caption").textContent = p.caption || "";
+  $("lightbox").classList.add("open");
+  $("lightbox").setAttribute("aria-hidden", "false");
+}
+
+function closeLightbox() {
+  $("lightbox").classList.remove("open");
+  $("lightbox").setAttribute("aria-hidden", "true");
+}
+
+function stepLightbox(d) {
+  if (photos.length) openLightbox((currentIndex + d + photos.length) % photos.length);
+}
+
+$("lightbox-close").addEventListener("click", closeLightbox);
+$("lightbox-prev").addEventListener("click", () => stepLightbox(-1));
+$("lightbox-next").addEventListener("click", () => stepLightbox(1));
+$("lightbox").addEventListener("click", e => {
+  if (e.target === $("lightbox")) closeLightbox();
 });
-async function loadAdminPhotos(){const {data,error}=await supabase.from("photos").select("id,caption,storage_path,created_at").order("created_at",{ascending:false});if(error){$("admin-photo-list").textContent=error.message;return}$("admin-photo-list").innerHTML=(data||[]).map(p=>'<div class="admin-photo"><img src="'+publicUrl(p.storage_path)+'" alt=""><span>'+escapeHtml(p.caption||"Untitled")+'</span><button class="delete-photo" data-delete="'+p.id+'" data-path="'+encodeURIComponent(p.storage_path)+'">Delete</button></div>').join("");document.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deletePhoto(b.dataset.delete,decodeURIComponent(b.dataset.path))))}
-$("upload-form").addEventListener("submit",async e=>{e.preventDefault();const files=[...$("photo-file").files],caption=$("caption").value.trim(),button=$("upload-button");if(!files.length)return;button.disabled=true;for(let i=0;i<files.length;i++){const file=files[i];if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>10*1024*1024){message("upload-message","Please choose JPG, PNG or WebP images under 10 MB.",true);button.disabled=false;return}message("upload-message","Uploading "+(i+1)+" of "+files.length+"…");const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg",path=crypto.randomUUID()+"."+ext;const {error:storageError}=await supabase.storage.from("portfolio-photos").upload(path,file,{contentType:file.type,upsert:false});if(storageError){message("upload-message",storageError.message,true);button.disabled=false;return}const {error:dbError}=await supabase.from("photos").insert({caption,storage_path:path});if(dbError){await supabase.storage.from("portfolio-photos").remove([path]);message("upload-message",dbError.message,true);button.disabled=false;return}}$("upload-form").reset();message("upload-message",files.length+" photo(s) published successfully.");await loadAdminPhotos();await loadPhotos();button.disabled=false});
-async function deletePhoto(id,path){if(!confirm("Delete this photograph permanently?"))return;const {error:storageError}=await supabase.storage.from("portfolio-photos").remove([path]);if(storageError){alert(storageError.message);return}const {error}=await supabase.from("photos").delete().eq("id",id);if(error){alert(error.message);return}await loadAdminPhotos();await loadPhotos()}
-loadPhotos();
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeLightbox();
+});
+
+async function refreshSession() {
+  const { data: { session } } = await supabase.auth.getSession();
+  $("login-view").hidden = !!session;
+  $("dashboard-view").hidden = !session;
+  if (session) {
+    $("signed-in-as").textContent = session.user.email;
+    await loadAdminPhotos();
+  }
+}
+
+async function loadAdminPhotos() {
+  const { data, error } = await supabase
+    .from("photos")
+    .select("id,caption,storage_path,created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    $("admin-photo-list").textContent = error.message;
+    return;
+  }
+
+  $("admin-photo-list").innerHTML = (data || []).map(p =>
+    '<div class="admin-photo"><img src="' + publicUrl(p.storage_path) +
+    '" alt=""><span>' + escapeHtml(p.caption || "Untitled") +
+    '</span><button class="delete-photo" data-delete="' + p.id +
+    '" data-path="' + encodeURIComponent(p.storage_path) + '">Delete</button></div>'
+  ).join("");
+
+  document.querySelectorAll("[data-delete]").forEach(button =>
+    button.addEventListener("click", () =>
+      deletePhoto(button.dataset.delete, decodeURIComponent(button.dataset.path))
+    )
+  );
+}
+
+async function deletePhoto(id, path) {
+  if (!confirm("Delete this photograph permanently?")) return;
+
+  const { error: storageError } = await supabase.storage.from("portfolio-photos").remove([path]);
+  if (storageError) {
+    alert(storageError.message);
+    return;
+  }
+
+  const { error } = await supabase.from("photos").delete().eq("id", id);
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await loadAdminPhotos();
+}
+
+$("login-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  message("login-message", "Signing in…");
+  const { error } = await supabase.auth.signInWithPassword({
+    email: $("email").value,
+    password: $("password").value
+  });
+  if (error) {
+    message("login-message", error.message, true);
+    return;
+  }
+  message("login-message", "");
+  await refreshSession();
+});
+
+$("sign-out").addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  await refreshSession();
+});
+
+$("upload-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const files = [...$("photo-file").files];
+  const caption = $("caption").value.trim();
+  const button = $("upload-button");
+  if (!files.length) return;
+
+  button.disabled = true;
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 10 * 1024 * 1024) {
+      message("upload-message", "Please choose JPG, PNG or WebP images under 10 MB.", true);
+      button.disabled = false;
+      return;
+    }
+
+    message("upload-message", "Uploading " + (i + 1) + " of " + files.length + "…");
+    const ext = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+    const path = crypto.randomUUID() + "." + ext;
+    const { error: storageError } = await supabase.storage
+      .from("portfolio-photos")
+      .upload(path, file, { contentType: file.type, upsert: false });
+
+    if (storageError) {
+      message("upload-message", storageError.message, true);
+      button.disabled = false;
+      return;
+    }
+
+    const { error: dbError } = await supabase.from("photos").insert({ caption, storage_path: path });
+    if (dbError) {
+      await supabase.storage.from("portfolio-photos").remove([path]);
+      message("upload-message", dbError.message, true);
+      button.disabled = false;
+      return;
+    }
+  }
+
+  $("upload-form").reset();
+  message("upload-message", files.length + " photo(s) published successfully.");
+  await loadAdminPhotos();
+  button.disabled = false;
+});
+
+if (isAdminPage) {
+  refreshSession();
+  supabase.auth.onAuthStateChange(() => {
+    setTimeout(() => refreshSession(), 0);
+  });
+} else {
+  loadPhotos();
+}
