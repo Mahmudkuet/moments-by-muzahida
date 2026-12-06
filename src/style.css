@@ -263,3 +263,8 @@ footer{background:#f5f2ea;border-color:var(--line);color:#758077}
 
 /* Keep the mixed-case header wordmark upright, not italic */
 .topbar #brand-name{font-style:normal}
+
+
+/* Slightly reduce the hero journal eyebrow label */
+.hero > .eyebrow{font-size:8px;letter-spacing:.21em}
+@media(max-width:700px){.hero > .eyebrow{font-size:7.5px;letter-spacing:.18em}}
