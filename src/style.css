@@ -199,3 +199,14 @@ footer{background:#f5f2ea;border-color:var(--line);color:#758077}
  .gallery-grid .photo-card{flex:none;width:100%;margin-top:0;aspect-ratio:4/5;min-height:0}
  .gallery-arrow{display:none}
 }
+
+/* Unified deep forest-green brand accents */
+:root{--brand-green:#365B4A}
+.brand-mark{background:var(--brand-green);color:#F7F4EC}
+.topbar nav a:hover,.hero h1 em,.text-link{color:var(--brand-green)}
+.text-link{border-color:var(--brand-green)}
+.hero-stamp{color:var(--brand-green);border-color:#AAB7A8}
+.primary,.gallery-arrow:hover{background:var(--brand-green)}
+.admin-page .admin-panel h1{color:var(--brand-green)}
+.gallery-arrow{color:var(--brand-green)}
+
