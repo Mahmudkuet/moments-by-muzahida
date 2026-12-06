@@ -140,3 +140,29 @@ footer{background:#f5f2ea;border-color:var(--line);color:#758077}
 .hero h1{font-size:clamp(46px,6.2vw,78px);line-height:1.08;letter-spacing:-.045em}
 @media(max-width:700px){.hero h1{font-size:clamp(42px,9.5vw,60px);line-height:1.08}}
 @media(max-width:380px){.hero h1{font-size:clamp(38px,9vw,48px)}}
+
+
+/* Center the arch and monogram on narrow screens */
+@media(max-width:700px){
+ .hero:after{
+  width:min(74vw,390px);
+  height:min(92vw,490px);
+  left:50%;
+  right:auto;
+  top:34px;
+  transform:translateX(-50%);
+  opacity:.5;
+ }
+ .hero-stamp{
+  left:50%;
+  right:auto;
+  bottom:30px;
+  transform:translateX(-50%);
+  width:68px;
+  height:68px;
+ }
+}
+@media(max-width:380px){
+ .hero:after{width:78vw;height:96vw;top:28px;opacity:.42}
+ .hero-stamp{bottom:26px;width:64px;height:64px}
+}
