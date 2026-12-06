@@ -175,3 +175,11 @@ footer{background:#f5f2ea;border-color:var(--line);color:#758077}
  .photo-card img{width:100%;height:100%;object-fit:cover}
  .photo-caption{padding:42px 16px 15px;font-size:11px}
 }
+
+
+/* Keep desktop lightbox controls free of the browser's blue mouse-focus highlight */
+.photo-card:focus:not(:focus-visible),
+.lightbox button:focus:not(:focus-visible){outline:none;box-shadow:none}
+.photo-card:focus-visible,
+.lightbox button:focus-visible{outline:2px solid #b8c8b9;outline-offset:3px}
+.lightbox-close,.lightbox-arrow{-webkit-tap-highlight-color:transparent}
