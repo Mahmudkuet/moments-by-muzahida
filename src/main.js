@@ -76,6 +76,15 @@ function closeLightbox() {
   $("lightbox").setAttribute("aria-hidden", "true");
 }
 
+/* Desktop gallery carousel controls */
+const galleryTrack = $("gallery-grid");
+$("gallery-prev").addEventListener("click", () => {
+  galleryTrack.scrollBy({ left: -galleryTrack.clientWidth, behavior: "smooth" });
+});
+$("gallery-next").addEventListener("click", () => {
+  galleryTrack.scrollBy({ left: galleryTrack.clientWidth, behavior: "smooth" });
+});
+
 function stepLightbox(d) {
   if (photos.length) openLightbox((currentIndex + d + photos.length) % photos.length);
 }
