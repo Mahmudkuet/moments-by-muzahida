@@ -215,3 +215,8 @@ footer{background:#f5f2ea;border-color:var(--line);color:#758077}
 .brand{height:82px;gap:0;letter-spacing:0}
 .brand-logo{display:block;width:76px;height:82px;object-fit:contain}
 @media(max-width:700px){.topbar{height:76px}.brand{height:72px}.brand-logo{width:66px;height:72px}}
+
+/* Keep the full logo in the top navigation, not beside the hero copy */
+.hero:after{display:none}
+.topbar .brand-logo{display:block;visibility:visible;opacity:1;width:76px;height:82px;object-fit:contain}
+@media(max-width:700px){.hero:after{display:none}.topbar .brand-logo{width:66px;height:72px}}
