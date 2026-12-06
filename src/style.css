@@ -235,3 +235,17 @@ footer{background:#f5f2ea;border-color:var(--line);color:#758077}
  .hero{padding-right:7vw}
  .hero-logo{position:relative;display:block;right:auto;top:auto;transform:none;width:min(54vw,220px);max-height:none;margin:0 auto 28px}
 }
+
+
+/* Clearer, more polished header wordmark */
+.topbar .brand{gap:13px;min-height:86px}
+.topbar #brand-name{font-family:"Playfair Display",Georgia,serif;font-size:18px;font-weight:600;letter-spacing:.035em;color:#294b43;line-height:1.2}
+.topbar .brand-mark{width:40px;height:40px;flex:0 0 40px;font-size:20px;background:#365B4A;color:#F7F4EC}
+.topbar nav a{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#365B4A}
+@media(max-width:700px){
+ .topbar .brand{gap:10px;min-height:68px}
+ .topbar #brand-name{font-size:15px;letter-spacing:.025em}
+ .topbar .brand-mark{width:36px;height:36px;flex-basis:36px;font-size:18px}
+ .topbar nav a{font-size:10px;letter-spacing:.07em}
+}
+@media(max-width:380px){.topbar #brand-name{font-size:13px}.topbar .brand{gap:8px}}
