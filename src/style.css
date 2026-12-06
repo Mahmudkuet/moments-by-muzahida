@@ -226,3 +226,12 @@ footer{background:#f5f2ea;border-color:var(--line);color:#758077}
 .hero{position:relative}
 .hero-logo{position:absolute;display:block;width:clamp(190px,22vw,285px);height:auto;right:15vw;top:50%;transform:translateY(-50%);object-fit:contain;z-index:1}
 @media(max-width:700px){.hero-logo{display:none}}
+
+/* Place the botanical logo beside the hero introduction, never in the header */
+.topbar .brand-logo{display:none!important}
+.hero{padding-right:min(48vw,620px)}
+.hero-logo{position:absolute;right:12vw;top:50%;transform:translateY(-50%);width:min(30vw,360px);height:auto;max-height:430px;object-fit:contain;z-index:1}
+@media(max-width:700px){
+ .hero{padding-right:7vw}
+ .hero-logo{position:relative;display:block;right:auto;top:auto;transform:none;width:min(54vw,220px);max-height:none;margin:0 auto 28px}
+}
