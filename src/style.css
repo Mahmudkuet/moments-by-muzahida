@@ -360,3 +360,20 @@ footer{font-family:"DM Sans",sans-serif;font-weight:500;letter-spacing:.09em}
 .lightbox-actions .photo-action{border-color:#aab7a8;color:#f5f2ea}
 .lightbox-actions .photo-action:hover{background:#f5f2ea;color:#365B4A}
 @media(max-width:700px){.photo-actions{gap:9px}.photo-action{padding:10px 12px;font-size:9px}.lightbox-actions{margin-top:8px}}
+
+
+/* A Letter to the Future */
+.future-letters{padding:86px 10vw 92px;background:#f5f2ea;display:grid;grid-template-columns:minmax(0,.85fr) minmax(320px,1.15fr);gap:8vw;align-items:start}
+.letters-intro{max-width:440px}
+.letters-intro h2{font:500 clamp(36px,4.4vw,50px)/1.12 "Playfair Display",Georgia,serif;letter-spacing:-.035em;color:#294b43;margin:14px 0 18px}
+.letters-intro>p:last-child{font:400 14px/1.9 "DM Sans",sans-serif;color:#68766d}
+.letter-form{display:flex;flex-direction:column;gap:12px;max-width:620px}
+.letter-form>label:not(.letter-consent){font:600 11px "DM Sans",sans-serif;color:#365b4a;letter-spacing:.04em;margin-top:5px}
+.letter-form label span{font-weight:400;color:#7b847a}
+.letter-form textarea,.letter-form input:not([type=checkbox]){width:100%;border:1px solid #d4d9d0;background:#fffdf8;color:#294b43;padding:13px 14px;font:13px/1.7 "DM Sans",sans-serif;border-radius:0;outline-color:#78917e}
+.letter-form textarea{resize:vertical;min-height:150px}
+.letter-consent{display:flex;align-items:center;gap:10px;color:#68766d;font:12px/1.5 "DM Sans",sans-serif;margin:8px 0}
+.letter-consent input{accent-color:#365b4a;width:15px;height:15px}
+.letter-form .primary{align-self:flex-start;border:0;padding:14px 22px;cursor:pointer}
+.letter-form .form-message{min-height:20px;margin:0;font-size:12px;color:#365b4a}
+@media(max-width:700px){.future-letters{padding:62px 7vw 68px;grid-template-columns:1fr;gap:26px}.letters-intro h2{font-size:38px}.letter-form .primary{width:100%}}
