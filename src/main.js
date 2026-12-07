@@ -75,6 +75,8 @@ function renderPhotoOfTheDay() {
   $("daily-card").hidden = false;
   $("daily-empty").hidden = true;
   $("daily-view-link").onclick = () => openLightbox(featuredIndex);
+  $("daily-share").onclick = () => sharePhoto(featuredIndex);
+  $("daily-download").onclick = () => downloadPostcard(featuredIndex);
 }
 
 function renderGallery() {
@@ -117,8 +119,94 @@ function openLightbox(i) {
   $("lightbox-image").src = publicUrl(p.storage_path);
   $("lightbox-image").alt = p.caption || "Portfolio photograph";
   $("lightbox-caption").textContent = p.caption || "";
+  $("lightbox-share").onclick = () => sharePhoto(currentIndex);
+  $("lightbox-download").onclick = () => downloadPostcard(currentIndex);
   $("lightbox").classList.add("open");
   $("lightbox").setAttribute("aria-hidden", "false");
+}
+
+
+async function loadPhotoImage(photo) {
+  const image = new Image();
+  image.crossOrigin = "anonymous";
+  image.src = publicUrl(photo.storage_path);
+  await new Promise((resolve, reject) => {
+    image.onload = resolve;
+    image.onerror = () => reject(new Error("The photograph could not be loaded."));
+  });
+  return image;
+}
+
+async function createPostcard(photo) {
+  const image = await loadPhotoImage(photo);
+  const canvas = document.createElement("canvas");
+  const width = 1200;
+  const imageHeight = Math.round(width * image.height / image.width);
+  const footerHeight = 250;
+  canvas.width = width;
+  canvas.height = imageHeight + footerHeight;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#F5F2EA";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(image, 0, 0, width, imageHeight);
+  ctx.fillStyle = "#365B4A";
+  ctx.font = "600 27px Arial, sans-serif";
+  ctx.letterSpacing = "4px";
+  ctx.fillText("MOMENTS BY MUZAHIDA", 66, imageHeight + 67);
+  ctx.fillStyle = "#294B43";
+  ctx.font = "32px Georgia, serif";
+  const caption = photo.caption || "A moment worth remembering.";
+  const words = caption.split(/\\s+/);
+  const lines = [];
+  let line = "";
+  for (const word of words) {
+    const test = line ? line + " " + word : word;
+    if (ctx.measureText(test).width > 1060 && line) {
+      lines.push(line);
+      line = word;
+    } else line = test;
+  }
+  if (line) lines.push(line);
+  lines.slice(0, 3).forEach((text, i) => ctx.fillText(text, 66, imageHeight + 122 + i * 43));
+  return new Promise(resolve => canvas.toBlob(blob => resolve(blob), "image/png"));
+}
+
+async function sharePhoto(index) {
+  const photo = photos[index];
+  if (!photo) return;
+  try {
+    const blob = await createPostcard(photo);
+    const file = new File([blob], "moments-by-muzahida.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      await navigator.share({ title: "Moments by Muzahida", text: photo.caption || "A moment worth remembering.", files: [file] });
+    } else if (navigator.share) {
+      await navigator.share({ title: "Moments by Muzahida", text: photo.caption || "A moment worth remembering.", url: window.location.href });
+    } else {
+      await navigator.clipboard.writeText(window.location.href);
+      alert("This browser cannot share images directly. The website link has been copied; you can also download the postcard.");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") alert("Sharing isn't available here. Please try downloading the postcard instead.");
+  }
+}
+
+async function downloadPostcard(index) {
+  const photo = photos[index];
+  if (!photo) return;
+  try {
+    const blob = await createPostcard(photo);
+    if (!blob) throw new Error("Could not create the postcard image.");
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "moments-by-muzahida-" + photo.id + ".png";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  } catch (error) {
+    alert("The postcard could not be created. Please try again.");
+  }
 }
 
 function closeLightbox() {
