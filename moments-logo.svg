@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 470" role="img" aria-labelledby="title">
   <title id="title">Moments by Muzahida</title>
   <path d="M28 445V210a182 182 0 0 1 364 0v235z" fill="none" stroke="#365B4A" stroke-width="2.5"/>
-  <g stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(35 0)" stroke-linecap="round" stroke-linejoin="round">
     <!-- A gently curved, branching stem -->
     <path d="M210 133C205 174 190 214 119 278" fill="none" stroke="#55765B" stroke-width="4"/>
     <path d="M210 133C205 174 190 214 119 278" fill="none" stroke="#9BAF8B" stroke-width="1.2"/>
