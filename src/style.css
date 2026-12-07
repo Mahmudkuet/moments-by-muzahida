@@ -360,3 +360,19 @@ footer{font-family:"DM Sans",sans-serif;font-weight:500;letter-spacing:.09em}
 .lightbox-actions .photo-action{border-color:#aab7a8;color:#f5f2ea}
 .lightbox-actions .photo-action:hover{background:#f5f2ea;color:#365B4A}
 @media(max-width:700px){.photo-actions{gap:9px}.photo-action{padding:10px 12px;font-size:9px}.lightbox-actions{margin-top:8px}}
+
+
+/* Places map — full-width editorial section */
+.places-section{padding:86px 8vw 92px;background:#f5f2ea}
+.places-heading{max-width:1100px;margin:0 auto 28px}
+.places-heading h2{font:500 clamp(34px,4.5vw,48px)/1.12 "Playfair Display",Georgia,serif;letter-spacing:-.035em;color:#294b43;margin:12px 0}
+.places-heading>p:last-child{color:#778178;font-size:13px}
+.photo-map{width:100%;height:520px;border:1px solid #dce2d8;z-index:0;background:#e8eee6}
+.map-empty{max-width:1100px;margin:14px auto 0;color:#778178;font-size:12px}
+.map-popup{width:190px;font-family:"DM Sans",sans-serif;color:#294b43}
+.map-popup img{display:block;width:100%;height:125px;object-fit:cover;margin-bottom:9px}
+.map-popup strong{font:600 13px "DM Sans",sans-serif}
+.map-popup p{font:12px/1.5 "DM Sans",sans-serif;margin:5px 0 0;color:#68766d}
+.location-help,.selected-coordinates{font-size:11px;color:#778178;margin:2px 0 10px}
+.admin-location-map{height:270px;width:100%;margin:10px 0 8px;border:1px solid #dce2d8;z-index:0}
+@media(max-width:700px){.places-section{padding:60px 6vw 68px}.photo-map{height:420px}.places-heading h2{font-size:36px}.admin-location-map{height:230px}}
