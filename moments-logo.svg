@@ -1,20 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 470" role="img" aria-labelledby="title">
   <title id="title">Moments by Muzahida</title>
-  <g fill="none" stroke="#365B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M28 445V210a182 182 0 0 1 364 0v235z"/>
-    <!-- Five clearly separated petals around a visible flower centre -->
-    <path d="M210 123C194 108 195 88 207 85C220 82 225 103 210 123Z"/>
-    <path d="M207 124C185 123 173 108 180 97C188 86 205 103 207 124Z"/>
-    <path d="M207 129C190 145 170 141 169 128C168 115 190 114 207 129Z"/>
-    <path d="M213 129C230 145 250 141 251 128C252 115 230 114 213 129Z"/>
-    <path d="M213 124C235 123 247 108 240 97C232 86 215 103 213 124Z"/>
-    <circle cx="210" cy="126" r="5"/>
-    <!-- Curved stem and delicate leaves -->
-    <path d="M210 132C205 177 181 225 116 278"/>
-    <path d="M191 177c-25-8-38-2-39 10 13 8 27 4 39-10zM190 178c-9 4-19 7-31 9"/>
-    <path d="M174 213c-3-24-15-34-27-27 0 14 10 24 27 27zM174 213c-8-8-15-16-22-27"/>
-    <path d="M151 246c-23-7-38 0-37 13 14 7 27 1 37-13zM151 246c-9 5-20 9-34 13"/>
-    <path d="M116 278c-16 10-29 18-45 24"/>
+  <!-- Frame -->
+  <path d="M28 445V210a182 182 0 0 1 364 0v235z" fill="none" stroke="#365B4A" stroke-width="2.5"/>
+  <!-- Botanical sprig: soft blush petals, warm centre, and varied natural greens -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Flower petals -->
+    <path d="M210 126C194 112 191 94 201 87C211 80 219 96 210 126Z" fill="#D99A91" stroke="#A86F66" stroke-width="1.8"/>
+    <path d="M208 126C188 125 175 112 180 101C186 89 202 103 208 126Z" fill="#E8B5A8" stroke="#A86F66" stroke-width="1.8"/>
+    <path d="M208 129C193 145 174 144 170 132C166 119 188 114 208 129Z" fill="#DFA69A" stroke="#A86F66" stroke-width="1.8"/>
+    <path d="M212 129C227 145 246 144 250 132C254 119 232 114 212 129Z" fill="#E8B5A8" stroke="#A86F66" stroke-width="1.8"/>
+    <path d="M212 126C232 125 245 112 240 101C234 89 218 103 212 126Z" fill="#D99A91" stroke="#A86F66" stroke-width="1.8"/>
+    <circle cx="210" cy="126" r="5.5" fill="#D6A64D" stroke="#A77A35" stroke-width="1.5"/>
+    <!-- Stem: one flowing, gently tapering curve -->
+    <path d="M210 133C206 177 183 222 119 278" fill="none" stroke="#55765B" stroke-width="4"/>
+    <path d="M210 133C206 177 183 222 119 278" fill="none" stroke="#9BAF8B" stroke-width="1.2"/>
+    <!-- Upper left leaf -->
+    <path d="M191 176C171 151 148 154 148 170C150 187 173 190 191 176Z" fill="#9BAF8B" stroke="#55765B" stroke-width="1.8"/>
+    <path d="M151 163C164 168 177 173 190 176" fill="none" stroke="#55765B" stroke-width="1.3"/>
+    <!-- Middle right leaf -->
+    <path d="M174 211C173 185 190 172 201 183C210 195 194 210 174 211Z" fill="#6F8B68" stroke="#45664F" stroke-width="1.8"/>
+    <path d="M178 207C186 198 193 190 199 184" fill="none" stroke="#DCE4D3" stroke-width="1.2"/>
+    <!-- Lower left leaf -->
+    <path d="M151 244C128 226 107 234 111 249C117 264 138 260 151 244Z" fill="#B7C5A3" stroke="#55765B" stroke-width="1.8"/>
+    <path d="M115 242C127 243 139 244 150 245" fill="none" stroke="#55765B" stroke-width="1.3"/>
+    <!-- Tiny bud on the branch -->
+    <path d="M137 261C126 247 113 250 115 261C119 270 130 269 137 261Z" fill="#DFA69A" stroke="#A86F66" stroke-width="1.5"/>
   </g>
   <text x="210" y="355" fill="#365B4A" font-family="Georgia,serif" font-size="49" letter-spacing="7" text-anchor="middle">MOMENTS</text>
   <path d="M52 382h54m208 0h54" stroke="#365B4A" stroke-width="1.5"/>
