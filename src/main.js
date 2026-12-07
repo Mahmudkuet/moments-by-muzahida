@@ -31,6 +31,48 @@ function escapeHtml(s = "") {
   }[c]));
 }
 
+
+/* Submit a private letter for review */
+if ($("letter-form")) {
+  $("letter-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = $("letter-submit");
+    const letter = $("letter-text").value.trim();
+    const displayName = $("letter-name").value.trim();
+    const email = $("letter-email").value.trim();
+    const showName = $("letter-show-name").checked;
+
+    if (!letter) {
+      message("letter-message", "Please write a letter before submitting.", true);
+      return;
+    }
+    if (showName && !displayName) {
+      message("letter-message", "Please enter your name or leave the display-name box unchecked.", true);
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Sending…";
+    message("letter-message", "Sending your letter…");
+    const { error } = await supabase.from("future_letters").insert({
+      letter,
+      display_name: displayName || null,
+      email: email || null,
+      show_name: showName,
+      status: "pending"
+    });
+
+    if (error) {
+      message("letter-message", "Sorry, your letter could not be sent. Please try again.", true);
+    } else {
+      $("letter-form").reset();
+      message("letter-message", "Thank you. Your letter has been received and is awaiting review.");
+    }
+    button.disabled = false;
+    button.textContent = "Send your letter";
+  });
+}
+
 async function loadPhotos() {
   const { data, error } = await supabase
     .from("photos")
