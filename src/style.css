@@ -391,3 +391,13 @@ footer{font-family:"DM Sans",sans-serif;font-weight:500;letter-spacing:.09em}
 .admin-letter-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
 .admin-letter-actions button{cursor:pointer;padding:9px 13px;font-size:10px}
 .admin-letter-actions .primary{border:0}
+
+
+/* Public letters */
+.public-letters { margin-top: 5rem; }
+.public-letters .section-heading { margin-bottom: 1.5rem; }
+.public-letters h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; color: #294B43; }
+.public-letter-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+.public-letter { padding: 1.5rem; background: #F5F2EA; border: 1px solid rgba(54, 91, 74, .12); }
+.public-letter-text { margin: 0; color: #294B43; font-family: "Playfair Display", Georgia, serif; font-size: 1.12rem; line-height: 1.8; white-space: normal; overflow-wrap: anywhere; }
+.public-letter-author { margin: 1rem 0 0; color: #6B786C; font-size: .85rem; text-align: right; }
