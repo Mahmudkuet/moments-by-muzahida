@@ -13,6 +13,10 @@ if ($("year")) $("year").textContent = new Date().getFullYear();
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let photos = [];
 let currentIndex = 0;
+let publicMap = null;
+let adminMap = null;
+let selectedMarker = null;
+let selectedCoordinates = null;
 
 function message(id, text, error = false) {
   const el = $(id);
@@ -34,7 +38,7 @@ function escapeHtml(s = "") {
 async function loadPhotos() {
   const { data, error } = await supabase
     .from("photos")
-    .select("id,caption,storage_path,created_at")
+    .select("id,caption,storage_path,created_at,location_name,latitude,longitude")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -44,8 +48,75 @@ async function loadPhotos() {
   photos = data || [];
   renderGallery();
   renderPhotoOfTheDay();
+  renderPhotoMap();
 }
 
+
+
+function popupContent(photo) {
+  const wrap = document.createElement("div");
+  wrap.className = "map-popup";
+  const image = document.createElement("img");
+  image.src = publicUrl(photo.storage_path);
+  image.alt = photo.caption || "Photograph";
+  const title = document.createElement("strong");
+  title.textContent = photo.location_name || "A photographed place";
+  const caption = document.createElement("p");
+  caption.textContent = photo.caption || "A moment worth remembering.";
+  wrap.append(image, title, caption);
+  return wrap;
+}
+
+function renderPhotoMap() {
+  const mapElement = $("photo-map");
+  if (!mapElement || !window.L) return;
+  const located = photos.filter(p => Number.isFinite(Number(p.latitude)) && Number.isFinite(Number(p.longitude)));
+  $("map-empty").hidden = located.length > 0;
+  if (!publicMap) {
+    publicMap = L.map(mapElement, { scrollWheelZoom: false }).setView([23.8103, 90.4125], 5);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(publicMap);
+  }
+  if (publicMap.photoMarkers) publicMap.photoMarkers.clearLayers();
+  else publicMap.photoMarkers = L.layerGroup().addTo(publicMap);
+  located.forEach(photo => {
+    L.marker([Number(photo.latitude), Number(photo.longitude)])
+      .bindPopup(popupContent(photo), { maxWidth: 240 })
+      .addTo(publicMap.photoMarkers);
+  });
+  if (located.length) {
+    const bounds = L.latLngBounds(located.map(p => [Number(p.latitude), Number(p.longitude)]));
+    publicMap.fitBounds(bounds, { padding: [35, 35], maxZoom: 12 });
+  }
+  setTimeout(() => publicMap.invalidateSize(), 100);
+}
+
+function initAdminLocationMap() {
+  const mapElement = $("admin-location-map");
+  if (!mapElement || !window.L || adminMap) return;
+  adminMap = L.map(mapElement).setView([23.8103, 90.4125], 6);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(adminMap);
+  adminMap.on("click", event => {
+    selectedCoordinates = event.latlng;
+    if (selectedMarker) selectedMarker.setLatLng(event.latlng);
+    else selectedMarker = L.marker(event.latlng).addTo(adminMap);
+    $("selected-coordinates").textContent =
+      "Selected: " + event.latlng.lat.toFixed(5) + ", " + event.latlng.lng.toFixed(5);
+  });
+  setTimeout(() => adminMap.invalidateSize(), 150);
+  $("clear-location").addEventListener("click", () => {
+    selectedCoordinates = null;
+    if (selectedMarker) adminMap.removeLayer(selectedMarker);
+    selectedMarker = null;
+    $("location-name").value = "";
+    $("selected-coordinates").textContent = "No location selected.";
+  });
+}
 
 function renderPhotoOfTheDay() {
   const section = $("photograph-of-the-day");
@@ -261,6 +332,7 @@ async function refreshSession() {
   if (session) {
     $("signed-in-as").textContent = session.user.email;
     await loadAdminPhotos();
+    initAdminLocationMap();
   }
 }
 
@@ -332,6 +404,7 @@ if (isAdminPage) {
     e.preventDefault();
     const files = [...$("photo-file").files];
     const caption = $("caption").value.trim();
+    const locationName = $("location-name").value.trim();
     const button = $("upload-button");
     if (!files.length) return;
   
@@ -357,7 +430,7 @@ if (isAdminPage) {
         return;
       }
   
-      const { error: dbError } = await supabase.from("photos").insert({ caption, storage_path: path });
+      const { error: dbError } = await supabase.from("photos").insert({ caption, storage_path: path, location_name: locationName || null, latitude: selectedCoordinates ? selectedCoordinates.lat : null, longitude: selectedCoordinates ? selectedCoordinates.lng : null });
       if (dbError) {
         await supabase.storage.from("portfolio-photos").remove([path]);
         message("upload-message", dbError.message, true);
@@ -367,6 +440,10 @@ if (isAdminPage) {
     }
   
     $("upload-form").reset();
+    selectedCoordinates = null;
+    if (selectedMarker && adminMap) adminMap.removeLayer(selectedMarker);
+    selectedMarker = null;
+    if ($("selected-coordinates")) $("selected-coordinates").textContent = "No location selected.";
     message("upload-message", files.length + " photo(s) published successfully.");
     await loadAdminPhotos();
     button.disabled = false;
