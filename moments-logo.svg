@@ -2,34 +2,39 @@
   <title id="title">Moments by Muzahida</title>
   <path d="M28 445V210a182 182 0 0 1 364 0v235z" fill="none" stroke="#365B4A" stroke-width="2.5"/>
   <g transform="translate(35 0)" stroke-linecap="round" stroke-linejoin="round">
-    <!-- A gently curved, branching stem -->
-    <path d="M210 133C205 174 190 214 119 278" fill="none" stroke="#55765B" stroke-width="4"/>
-    <path d="M210 133C205 174 190 214 119 278" fill="none" stroke="#9BAF8B" stroke-width="1.2"/>
-    <!-- Five-petal blush flower -->
-    <path d="M210 126C194 112 191 94 201 87C211 80 219 96 210 126Z" fill="#D99A91" stroke="#A86F66" stroke-width="1.8"/>
-    <path d="M208 126C188 125 175 112 180 101C186 89 202 103 208 126Z" fill="#E8B5A8" stroke="#A86F66" stroke-width="1.8"/>
-    <path d="M208 129C193 145 174 144 170 132C166 119 188 114 208 129Z" fill="#DFA69A" stroke="#A86F66" stroke-width="1.8"/>
-    <path d="M212 129C227 145 246 144 250 132C254 119 232 114 212 129Z" fill="#E8B5A8" stroke="#A86F66" stroke-width="1.8"/>
-    <path d="M212 126C232 125 245 112 240 101C234 89 218 103 212 126Z" fill="#D99A91" stroke="#A86F66" stroke-width="1.8"/>
-    <circle cx="210" cy="126" r="5.5" fill="#D6A64D" stroke="#A77A35" stroke-width="1.5"/>
-    <!-- Loose, organic leaves: varied sizes, angles and spacing -->
-    <path d="M199 163C180 141 160 145 159 160C161 176 182 179 199 163Z" fill="#9BAF8B" stroke="#55765B" stroke-width="1.7"/>
-    <path d="M164 158C176 160 188 162 198 164" fill="none" stroke="#55765B" stroke-width="1.2"/>
-    <path d="M194 184C204 162 222 158 230 170C233 184 213 192 194 184Z" fill="#6F8B68" stroke="#45664F" stroke-width="1.7"/>
-    <path d="M198 183C210 178 220 173 228 171" fill="none" stroke="#DCE4D3" stroke-width="1.2"/>
+    <!-- Main stem and fine side shoots -->
+    <path d="M210 133C205 174 190 214 119 278" fill="none" stroke="#55765B" stroke-width="3.4"/>
+    <path d="M210 133C205 174 190 214 119 278" fill="none" stroke="#A9B994" stroke-width="1"/>
+    <path d="M195 174C180 164 169 155 160 147M181 205C197 196 211 187 222 175M154 237C143 232 132 225 123 216" fill="none" stroke="#55765B" stroke-width="1.8"/>
+    <!-- Soft, overlapping five-petal flower -->
+    <g stroke="#A86F66" stroke-width="1.5">
+      <path d="M210 128C193 112 191 94 201 87C211 80 219 99 210 128Z" fill="#D99A91"/>
+      <path d="M208 128C185 127 173 112 180 101C188 89 204 106 208 128Z" fill="#E8B5A8"/>
+      <path d="M208 130C190 146 174 143 170 132C166 119 189 115 208 130Z" fill="#DFA69A"/>
+      <path d="M212 130C230 146 246 143 250 132C254 119 231 115 212 130Z" fill="#E8B5A8"/>
+      <path d="M212 128C235 127 247 112 240 101C232 89 216 106 212 128Z" fill="#D99A91"/>
+    </g>
+    <circle cx="210" cy="128" r="5" fill="#D6A64D" stroke="#A77A35" stroke-width="1.4"/>
+    <!-- Organic leaves: varied silhouettes and naturally staggered placement -->
+    <g stroke="#55765B" stroke-width="1.5">
+      <path d="M196 164C180 140 160 142 158 155C157 169 176 180 196 164Z" fill="#9BAF8B"/>
+      <path d="M160 155C173 158 185 161 195 164" fill="none" stroke="#55765B" stroke-width="1.1"/>
+      <path d="M190 188C200 165 220 158 229 169C237 183 215 197 190 188Z" fill="#6F8B68"/>
+      <path d="M194 187C207 181 218 175 227 170" fill="none" stroke="#DCE4D3" stroke-width="1.1"/>
 
-    <path d="M181 207C160 190 142 196 145 210C151 223 170 220 181 207Z" fill="#B7C5A3" stroke="#55765B" stroke-width="1.7"/>
-    <path d="M149 207C160 207 171 207 180 207" fill="none" stroke="#55765B" stroke-width="1.2"/>
-    <path d="M177 218C188 201 204 199 210 210C210 223 192 229 177 218Z" fill="#8FA77D" stroke="#55765B" stroke-width="1.7"/>
-    <path d="M181 217C191 214 200 211 208 210" fill="none" stroke="#DCE4D3" stroke-width="1.2"/>
+      <path d="M180 211C159 190 141 194 143 207C145 222 165 227 180 211Z" fill="#B7C5A3"/>
+      <path d="M146 205C158 207 169 209 179 211" fill="none" stroke="#55765B" stroke-width="1.1"/>
+      <path d="M176 220C187 201 204 198 211 209C216 223 195 232 176 220Z" fill="#8FA77D"/>
+      <path d="M180 219C191 215 201 211 209 209" fill="none" stroke="#DCE4D3" stroke-width="1.1"/>
 
-    <path d="M157 240C134 224 115 233 120 247C127 259 146 254 157 240Z" fill="#6F8B68" stroke="#45664F" stroke-width="1.7"/>
-    <path d="M124 244C136 243 147 241 156 240" fill="none" stroke="#DCE4D3" stroke-width="1.2"/>
-    <path d="M154 247C164 232 178 231 183 241C183 252 168 258 154 247Z" fill="#B7C5A3" stroke="#55765B" stroke-width="1.7"/>
-    <path d="M158 247C167 245 175 243 181 241" fill="none" stroke="#55765B" stroke-width="1.2"/>
+      <path d="M157 244C134 222 114 229 117 243C121 258 141 261 157 244Z" fill="#6F8B68"/>
+      <path d="M120 241C133 242 145 243 156 244" fill="none" stroke="#DCE4D3" stroke-width="1.1"/>
+      <path d="M151 250C164 233 180 231 185 242C188 255 168 264 151 250Z" fill="#B7C5A3"/>
+      <path d="M155 249C166 246 176 243 183 242" fill="none" stroke="#55765B" stroke-width="1.1"/>
 
-    <path d="M137 266C119 251 101 258 106 271C113 282 129 277 137 266Z" fill="#9BAF8B" stroke="#55765B" stroke-width="1.7"/>
-    <path d="M110 269C119 268 129 267 136 266" fill="none" stroke="#55765B" stroke-width="1.2"/>
+      <path d="M136 267C116 250 99 256 103 269C108 282 126 281 136 267Z" fill="#9BAF8B"/>
+      <path d="M107 266C117 266 127 267 135 267" fill="none" stroke="#55765B" stroke-width="1.1"/>
+    </g>
   </g>
   <text x="210" y="355" fill="#365B4A" font-family="Georgia,serif" font-size="49" letter-spacing="7" text-anchor="middle">MOMENTS</text>
   <path d="M52 382h54m208 0h54" stroke="#365B4A" stroke-width="1.5"/>
