@@ -377,3 +377,17 @@ footer{font-family:"DM Sans",sans-serif;font-weight:500;letter-spacing:.09em}
 .letter-form .primary{align-self:flex-start;border:0;padding:14px 22px;cursor:pointer}
 .letter-form .form-message{min-height:20px;margin:0;font-size:12px;color:#365b4a}
 @media(max-width:700px){.future-letters{padding:62px 7vw 68px;grid-template-columns:1fr;gap:26px}.letters-intro h2{font-size:38px}.letter-form .primary{width:100%}}
+
+/* Private letter moderation in the admin dashboard */
+.admin-letters{margin-top:52px;padding-top:32px;border-top:1px solid #d9ded6}
+.admin-letter-list{display:grid;gap:16px;margin-top:20px}
+.admin-letter{padding:20px;background:#f5f2ea;border:1px solid #e1e5dd}
+.admin-letter-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;color:#68766d;font:11px "DM Sans",sans-serif}
+.admin-letter-meta strong{color:#294b43;font-size:13px}
+.letter-status{text-transform:uppercase;letter-spacing:.08em;font-size:9px;padding:4px 7px;background:#e5e9e1}
+.status-approved{color:#365b4a}.status-rejected{color:#995f4c}.status-pending{color:#8a7045}
+.admin-letter-body{margin:16px 0;color:#294b43;font:14px/1.8 "DM Sans",sans-serif;overflow-wrap:anywhere}
+.admin-letter-email{font-size:11px;color:#68766d}
+.admin-letter-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.admin-letter-actions button{cursor:pointer;padding:9px 13px;font-size:10px}
+.admin-letter-actions .primary{border:0}
