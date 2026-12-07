@@ -14,6 +14,20 @@
 <section class="hero"><img class="hero-logo" src="/moments-logo.svg" alt="Moments by Muzahida logo"><p class="eyebrow">A PERSONAL PHOTOGRAPHY JOURNAL</p><h1>Stories, seen<br><em>through my lens.</em></h1><p class="hero-copy">A collection of moments, places, people and little details worth remembering.</p><a class="text-link" href="#gallery">Explore the gallery <span>↘</span></a></section>
 <section class="daily-section" id="photograph-of-the-day" aria-labelledby="daily-title"><div class="daily-heading"><p class="eyebrow">A MOMENT TO REMEMBER</p><h2 id="daily-title">Photograph of the day</h2><p class="daily-date" id="daily-date"></p></div><div class="daily-card" id="daily-card"><div class="daily-image-wrap"><img id="daily-image" alt="" loading="lazy"></div><div class="daily-caption-wrap"><p class="eyebrow">TODAY'S MOMENT</p><p class="daily-caption" id="daily-caption"></p><div class="photo-actions"><button class="daily-view-link" id="daily-view-link" type="button">View in gallery <span>↗</span></button><button class="photo-action" id="daily-download" type="button">Download postcard</button></div></div></div><p class="daily-empty" id="daily-empty" hidden>Our daily photograph will appear here once the gallery has a photograph.</p></section>
 <section class="gallery-section" id="gallery"><div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2>The gallery</h2></div><p id="photo-count" class="muted">Loading photographs…</p></div><div class="gallery-carousel"><button class="gallery-arrow gallery-prev" id="gallery-prev" type="button" aria-label="Previous photographs">‹</button><div id="gallery-grid" class="gallery-grid"><div class="loading">Preparing the gallery…</div></div><button class="gallery-arrow gallery-next" id="gallery-next" type="button" aria-label="Next photographs">›</button></div><p id="empty-state" class="empty-state" hidden>No photographs have been published yet. Please check back soon.</p></section>
+<section class="future-letters" id="future-letters" aria-labelledby="letters-title">
+  <div class="letters-intro"><p class="eyebrow">A NOTE TO TOMORROW</p><h2 id="letters-title">A Letter to the Future</h2><p>Leave a thought, a kind word, or a little note for the days ahead. Your letter will be shared only if it is approved.</p></div>
+  <form id="letter-form" class="letter-form">
+    <label for="letter-text">Your letter <span>(required)</span></label>
+    <textarea id="letter-text" name="letter" maxlength="3000" rows="7" required placeholder="Dear future…"></textarea>
+    <label for="letter-name">Your name <span>(optional)</span></label>
+    <input id="letter-name" name="display_name" type="text" maxlength="80" placeholder="What should we call you?">
+    <label for="letter-email">Email address <span>(optional, kept private)</span></label>
+    <input id="letter-email" name="email" type="email" maxlength="254" placeholder="you@example.com">
+    <label class="letter-consent"><input id="letter-show-name" type="checkbox"> You may display my name with my letter</label>
+    <button class="primary" type="submit" id="letter-submit">Send your letter</button>
+    <p class="form-message" id="letter-message" role="status" aria-live="polite"></p>
+  </form>
+</section>
 <section class="about" id="about"><p class="eyebrow">A LITTLE ABOUT ME</p><h2>A quiet way<br>of seeing.</h2><p>I find beauty in the little things — the softness of light, the stillness between moments, and the stories that unfold without a word. Through my photographs, I hope to hold on to these fleeting details and share a little of the feeling they leave behind. Thank you for being here.</p></section>
 </main>
 <footer><span>© <span id="year"></span> <span id="footer-name">Moments by Muzahida</span></span><span>Made with care.</span></footer>
