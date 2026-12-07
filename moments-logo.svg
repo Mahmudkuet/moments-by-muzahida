@@ -1,30 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 470" role="img" aria-labelledby="title">
   <title id="title">Moments by Muzahida</title>
-  <!-- Frame -->
   <path d="M28 445V210a182 182 0 0 1 364 0v235z" fill="none" stroke="#365B4A" stroke-width="2.5"/>
-  <!-- Botanical sprig: soft blush petals, warm centre, and varied natural greens -->
   <g stroke-linecap="round" stroke-linejoin="round">
-    <!-- Flower petals -->
-    <path d="M210 126C194 112 191 94 201 87C211 80 219 96 210 126Z" fill="#D99A91" stroke="#A86F66" stroke-width="1.8"/>
-    <path d="M208 126C188 125 175 112 180 101C186 89 202 103 208 126Z" fill="#E8B5A8" stroke="#A86F66" stroke-width="1.8"/>
-    <path d="M208 129C193 145 174 144 170 132C166 119 188 114 208 129Z" fill="#DFA69A" stroke="#A86F66" stroke-width="1.8"/>
-    <path d="M212 129C227 145 246 144 250 132C254 119 232 114 212 129Z" fill="#E8B5A8" stroke="#A86F66" stroke-width="1.8"/>
-    <path d="M212 126C232 125 245 112 240 101C234 89 218 103 212 126Z" fill="#D99A91" stroke="#A86F66" stroke-width="1.8"/>
-    <circle cx="210" cy="126" r="5.5" fill="#D6A64D" stroke="#A77A35" stroke-width="1.5"/>
-    <!-- Stem: one flowing, gently tapering curve -->
-    <path d="M210 133C206 177 183 222 119 278" fill="none" stroke="#55765B" stroke-width="4"/>
-    <path d="M210 133C206 177 183 222 119 278" fill="none" stroke="#9BAF8B" stroke-width="1.2"/>
-    <!-- Upper left leaf -->
-    <path d="M191 176C171 151 148 154 148 170C150 187 173 190 191 176Z" fill="#9BAF8B" stroke="#55765B" stroke-width="1.8"/>
-    <path d="M151 163C164 168 177 173 190 176" fill="none" stroke="#55765B" stroke-width="1.3"/>
-    <!-- Middle right leaf -->
-    <path d="M174 211C173 185 190 172 201 183C210 195 194 210 174 211Z" fill="#6F8B68" stroke="#45664F" stroke-width="1.8"/>
-    <path d="M178 207C186 198 193 190 199 184" fill="none" stroke="#DCE4D3" stroke-width="1.2"/>
-    <!-- Lower left leaf -->
-    <path d="M151 244C128 226 107 234 111 249C117 264 138 260 151 244Z" fill="#B7C5A3" stroke="#55765B" stroke-width="1.8"/>
-    <path d="M115 242C127 243 139 244 150 245" fill="none" stroke="#55765B" stroke-width="1.3"/>
-    <!-- Tiny bud on the branch -->
-    <path d="M137 261C126 247 113 250 115 261C119 270 130 269 137 261Z" fill="#DFA69A" stroke="#A86F66" stroke-width="1.5"/>
+    <!-- Flowing branching stems -->
+    <path d="M91 286C142 264 181 224 211 177C225 154 231 130 230 106" fill="none" stroke="#55765B" stroke-width="3.6"/>
+    <path d="M154 251C183 224 218 207 262 188M185 220C164 194 149 177 139 155M211 177C244 168 269 151 287 128" fill="none" stroke="#55765B" stroke-width="2.5"/>
+    <!-- Leaves, alternating naturally along branches -->
+    <path d="M132 269C105 265 87 248 94 236C106 223 126 241 132 269Z" fill="#9BAF8B" stroke="#55765B" stroke-width="1.7"/>
+    <path d="M139 260C145 233 166 222 176 233C183 247 162 260 139 260Z" fill="#6F8B68" stroke="#45664F" stroke-width="1.7"/>
+    <path d="M165 239C139 231 128 210 139 201C153 194 166 216 165 239Z" fill="#B7C5A3" stroke="#55765B" stroke-width="1.7"/>
+    <path d="M181 222C188 196 209 187 218 199C224 213 202 225 181 222Z" fill="#8FA77D" stroke="#55765B" stroke-width="1.7"/>
+    <path d="M191 207C166 197 158 177 170 169C185 165 196 187 191 207Z" fill="#6F8B68" stroke="#45664F" stroke-width="1.7"/>
+    <path d="M216 177C238 157 260 160 262 174C261 190 237 192 216 177Z" fill="#B7C5A3" stroke="#55765B" stroke-width="1.7"/>
+    <path d="M229 158C214 138 219 119 232 117C247 118 248 141 229 158Z" fill="#9BAF8B" stroke="#55765B" stroke-width="1.7"/>
+    <path d="M248 196C266 175 288 176 291 190C291 205 267 210 248 196Z" fill="#6F8B68" stroke="#45664F" stroke-width="1.7"/>
+    <path d="M260 169C274 147 295 145 300 158C303 173 281 184 260 169Z" fill="#B7C5A3" stroke="#55765B" stroke-width="1.7"/>
+    <!-- Main five-petal blossom -->
+    <g transform="translate(0 0)">
+      <path d="M287 126C267 111 266 88 280 81C295 75 302 99 287 126Z" fill="#D99A91" stroke="#A86F66" stroke-width="1.8"/>
+      <path d="M284 126C260 125 246 108 253 95C262 82 280 101 284 126Z" fill="#E8B5A8" stroke="#A86F66" stroke-width="1.8"/>
+      <path d="M284 130C264 149 242 145 240 130C239 115 265 113 284 130Z" fill="#DFA69A" stroke="#A86F66" stroke-width="1.8"/>
+      <path d="M290 130C310 149 332 145 334 130C335 115 309 113 290 130Z" fill="#E8B5A8" stroke="#A86F66" stroke-width="1.8"/>
+      <path d="M290 126C314 125 328 108 321 95C312 82 294 101 290 126Z" fill="#D99A91" stroke="#A86F66" stroke-width="1.8"/>
+      <circle cx="287" cy="128" r="5.5" fill="#D6A64D" stroke="#A77A35" stroke-width="1.5"/>
+    </g>
+    <!-- Smaller open blossom on side branch -->
+    <g transform="translate(-105 49) scale(.66)">
+      <path d="M287 126C267 111 266 88 280 81C295 75 302 99 287 126Z" fill="#D99A91" stroke="#A86F66" stroke-width="2.4"/>
+      <path d="M284 126C260 125 246 108 253 95C262 82 280 101 284 126Z" fill="#E8B5A8" stroke="#A86F66" stroke-width="2.4"/>
+      <path d="M284 130C264 149 242 145 240 130C239 115 265 113 284 130Z" fill="#DFA69A" stroke="#A86F66" stroke-width="2.4"/>
+      <path d="M290 130C310 149 332 145 334 130C335 115 309 113 290 130Z" fill="#E8B5A8" stroke="#A86F66" stroke-width="2.4"/>
+      <path d="M290 126C314 125 328 108 321 95C312 82 294 101 290 126Z" fill="#D99A91" stroke="#A86F66" stroke-width="2.4"/>
+      <circle cx="287" cy="128" r="5.5" fill="#D6A64D" stroke="#A77A35" stroke-width="2"/>
+    </g>
+    <!-- Two buds -->
+    <path d="M230 106C214 91 217 73 229 69C243 70 244 90 230 106Z" fill="#E8B5A8" stroke="#A86F66" stroke-width="1.8"/>
+    <path d="M229 105C239 92 251 92 255 101C252 111 239 114 229 105Z" fill="#D99A91" stroke="#A86F66" stroke-width="1.8"/>
+    <path d="M262 188C250 174 255 160 266 158C278 161 276 178 262 188Z" fill="#E8B5A8" stroke="#A86F66" stroke-width="1.8"/>
+    <path d="M262 188C271 176 284 177 287 186C283 196 271 197 262 188Z" fill="#D99A91" stroke="#A86F66" stroke-width="1.8"/>
   </g>
   <text x="210" y="355" fill="#365B4A" font-family="Georgia,serif" font-size="49" letter-spacing="7" text-anchor="middle">MOMENTS</text>
   <path d="M52 382h54m208 0h54" stroke="#365B4A" stroke-width="1.5"/>
