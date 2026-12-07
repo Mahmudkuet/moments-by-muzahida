@@ -75,7 +75,6 @@ function renderPhotoOfTheDay() {
   $("daily-card").hidden = false;
   $("daily-empty").hidden = true;
   $("daily-view-link").onclick = () => openLightbox(featuredIndex);
-  $("daily-share").onclick = () => sharePhoto(featuredIndex);
   $("daily-download").onclick = () => downloadPostcard(featuredIndex);
 }
 
