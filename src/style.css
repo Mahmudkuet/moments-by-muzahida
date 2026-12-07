@@ -313,3 +313,27 @@ footer{font-family:"DM Sans",sans-serif;font-weight:500;letter-spacing:.09em}
  .about{padding-top:58px;padding-bottom:58px}
  .about h2{font-size:clamp(38px,8.8vw,50px);margin-top:15px;margin-bottom:17px}
 }
+
+
+/* Photograph of the Day — editorial feature */
+.daily-section{padding:82px 10vw 92px;background:#e8eee6}
+.daily-heading{max-width:1100px;margin:0 auto 30px}
+.daily-heading h2{font:500 clamp(34px,4.5vw,48px)/1.12 "Playfair Display",Georgia,serif;letter-spacing:-.035em;color:#294b43;margin:12px 0 8px}
+.daily-date{margin:0;color:#7b847a;font:11px "DM Sans",sans-serif;letter-spacing:.08em}
+.daily-card{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);background:#f5f2ea;align-items:stretch}
+.daily-image-wrap{min-height:360px;background:#dce5dc;overflow:hidden}
+.daily-image-wrap img{display:block;width:100%;height:100%;min-height:360px;max-height:570px;object-fit:cover}
+.daily-caption-wrap{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(28px,5vw,62px)}
+.daily-caption-wrap .eyebrow{font-size:9px;letter-spacing:.18em}
+.daily-caption{font:500 clamp(21px,2.5vw,30px)/1.5 "Playfair Display",Georgia,serif;color:#365b4a;margin:18px 0 28px;overflow-wrap:anywhere}
+.daily-view-link{padding:0 0 8px;border:0;border-bottom:1px solid #365b4a;background:none;color:#365b4a;font:600 11px "DM Sans",sans-serif;letter-spacing:.06em;cursor:pointer}
+.daily-view-link span{margin-left:12px}
+.daily-empty{max-width:1100px;margin:0 auto;color:#68766d;font-size:13px}
+@media(max-width:700px){
+ .daily-section{padding:58px 6vw 66px}
+ .daily-heading{margin-bottom:22px}
+ .daily-card{grid-template-columns:1fr}
+ .daily-image-wrap,.daily-image-wrap img{min-height:0;height:auto;max-height:none;aspect-ratio:4/5}
+ .daily-caption-wrap{padding:26px 24px 30px}
+ .daily-caption{font-size:22px;margin:12px 0 20px}
+}
