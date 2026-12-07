@@ -90,6 +90,24 @@ function renderGallery() {
   document.querySelectorAll("[data-photo]").forEach(el =>
     el.addEventListener("click", () => openLightbox(Number(el.dataset.photo)))
   );
+  updateMobileGalleryFocus();
+}
+
+
+function updateMobileGalleryFocus() {
+  const track = $("gallery-grid");
+  if (!track || window.innerWidth > 700) return;
+  const cards = [...track.querySelectorAll(".photo-card")];
+  if (!cards.length) return;
+  const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+  let nearest = null;
+  let nearestDistance = Infinity;
+  cards.forEach(card => {
+    const rect = card.getBoundingClientRect();
+    const distance = Math.abs(rect.left + rect.width / 2 - center);
+    if (distance < nearestDistance) { nearestDistance = distance; nearest = card; }
+  });
+  cards.forEach(card => card.classList.toggle("is-focused", card === nearest));
 }
 
 function openLightbox(i) {
@@ -110,6 +128,8 @@ function closeLightbox() {
 
 /* Desktop gallery carousel controls */
 const galleryTrack = $("gallery-grid");
+galleryTrack.addEventListener("scroll", updateMobileGalleryFocus, { passive: true });
+window.addEventListener("resize", updateMobileGalleryFocus);
 $("gallery-prev").addEventListener("click", () => {
   galleryTrack.scrollBy({ left: -galleryTrack.clientWidth, behavior: "smooth" });
 });
