@@ -2,7 +2,7 @@
   <title id="title">Moments by Muzahida</title>
   <path d="M28 445V210a182 182 0 0 1 364 0v235z" fill="none" stroke="#365B4A" stroke-width="2.5"/>
   <g stroke-linecap="round" stroke-linejoin="round">
-    <!-- Original simple flowering sprig, with a few extra leaves -->
+    <!-- Stem -->
     <path d="M210 133C206 177 183 222 119 278" fill="none" stroke="#55765B" stroke-width="4"/>
     <path d="M210 133C206 177 183 222 119 278" fill="none" stroke="#9BAF8B" stroke-width="1.2"/>
     <!-- Flower -->
@@ -12,19 +12,26 @@
     <path d="M212 129C227 145 246 144 250 132C254 119 232 114 212 129Z" fill="#E8B5A8" stroke="#A86F66" stroke-width="1.8"/>
     <path d="M212 126C232 125 245 112 240 101C234 89 218 103 212 126Z" fill="#D99A91" stroke="#A86F66" stroke-width="1.8"/>
     <circle cx="210" cy="126" r="5.5" fill="#D6A64D" stroke="#A77A35" stroke-width="1.5"/>
-    <!-- Leaves: original three plus two small balancing leaves -->
-    <path d="M191 176C171 151 148 154 148 170C150 187 173 190 191 176Z" fill="#9BAF8B" stroke="#55765B" stroke-width="1.8"/>
-    <path d="M151 163C164 168 177 173 190 176" fill="none" stroke="#55765B" stroke-width="1.3"/>
-    <path d="M174 211C173 185 190 172 201 183C210 195 194 210 174 211Z" fill="#6F8B68" stroke="#45664F" stroke-width="1.8"/>
-    <path d="M178 207C186 198 193 190 199 184" fill="none" stroke="#DCE4D3" stroke-width="1.2"/>
-    <path d="M151 244C128 226 107 234 111 249C117 264 138 260 151 244Z" fill="#B7C5A3" stroke="#55765B" stroke-width="1.8"/>
-    <path d="M115 242C127 243 139 244 150 245" fill="none" stroke="#55765B" stroke-width="1.3"/>
-    <path d="M184 192C164 177 147 181 148 193C153 205 171 205 184 192Z" fill="#B7C5A3" stroke="#55765B" stroke-width="1.7"/>
-    <path d="M151 190C162 191 173 192 183 193" fill="none" stroke="#55765B" stroke-width="1.2"/>
-    <path d="M137 258C119 246 102 252 106 264C112 274 128 270 137 258Z" fill="#6F8B68" stroke="#45664F" stroke-width="1.7"/>
-    <path d="M110 262C119 261 128 260 136 258" fill="none" stroke="#DCE4D3" stroke-width="1.2"/>
-    <!-- Small rosebud -->
-    <path d="M137 261C126 247 113 250 115 261C119 270 130 269 137 261Z" fill="#DFA69A" stroke="#A86F66" stroke-width="1.5"/>
+    <!-- Paired leaves alternating on both sides of the stem -->
+    <path d="M204 166C185 146 166 149 166 162C169 177 189 179 204 166Z" fill="#9BAF8B" stroke="#55765B" stroke-width="1.7"/>
+    <path d="M204 166C190 163 178 162 168 162" fill="none" stroke="#55765B" stroke-width="1.2"/>
+    <path d="M202 177C214 155 233 153 239 165C240 179 220 185 202 177Z" fill="#6F8B68" stroke="#45664F" stroke-width="1.7"/>
+    <path d="M205 176C217 171 227 168 237 165" fill="none" stroke="#DCE4D3" stroke-width="1.2"/>
+
+    <path d="M190 198C169 181 151 187 154 200C160 213 179 211 190 198Z" fill="#B7C5A3" stroke="#55765B" stroke-width="1.7"/>
+    <path d="M158 198C169 198 180 198 189 198" fill="none" stroke="#55765B" stroke-width="1.2"/>
+    <path d="M187 207C198 185 217 183 223 195C224 209 205 216 187 207Z" fill="#8FA77D" stroke="#55765B" stroke-width="1.7"/>
+    <path d="M190 206C202 201 212 198 221 195" fill="none" stroke="#DCE4D3" stroke-width="1.2"/>
+
+    <path d="M169 229C147 214 130 221 135 234C142 246 159 242 169 229Z" fill="#6F8B68" stroke="#45664F" stroke-width="1.7"/>
+    <path d="M139 232C149 231 159 230 168 229" fill="none" stroke="#DCE4D3" stroke-width="1.2"/>
+    <path d="M164 239C176 219 194 219 199 231C198 245 180 250 164 239Z" fill="#B7C5A3" stroke="#55765B" stroke-width="1.7"/>
+    <path d="M168 238C179 235 189 233 197 231" fill="none" stroke="#55765B" stroke-width="1.2"/>
+
+    <path d="M143 253C124 240 107 247 111 260C117 271 134 266 143 253Z" fill="#9BAF8B" stroke="#55765B" stroke-width="1.7"/>
+    <path d="M115 257C124 256 134 254 142 253" fill="none" stroke="#55765B" stroke-width="1.2"/>
+    <path d="M137 264C148 247 165 247 169 259C168 271 151 275 137 264Z" fill="#6F8B68" stroke="#45664F" stroke-width="1.7"/>
+    <path d="M140 263C150 261 160 260 167 259" fill="none" stroke="#DCE4D3" stroke-width="1.2"/>
   </g>
   <text x="210" y="355" fill="#365B4A" font-family="Georgia,serif" font-size="49" letter-spacing="7" text-anchor="middle">MOMENTS</text>
   <path d="M52 382h54m208 0h54" stroke="#365B4A" stroke-width="1.5"/>
