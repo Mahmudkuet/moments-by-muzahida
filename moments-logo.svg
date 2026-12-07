@@ -2,30 +2,18 @@
   <title id="title">Moments by Muzahida</title>
   <g fill="none" stroke="#365B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M28 445V210a182 182 0 0 1 364 0v235z"/>
-    <!-- A single, complete five-petal blossom -->
-    <path d="M210 126
-      C188 113 181 94 192 85
-      C202 77 212 91 210 126
-      C208 91 218 77 228 85
-      C239 94 232 113 210 126
-      C222 104 239 99 246 110
-      C252 122 236 133 210 126
-      C236 130 245 147 235 155
-      C224 163 213 146 210 126
-      C207 146 196 163 185 155
-      C175 147 184 130 210 126
-      C184 133 168 122 174 110
-      C181 99 198 104 210 126z"/>
-    <circle cx="210" cy="126" r="4"/>
-    <!-- Graceful curved stem -->
+    <!-- Five clearly separated petals around a visible flower centre -->
+    <path d="M210 123C194 108 195 88 207 85C220 82 225 103 210 123Z"/>
+    <path d="M207 124C185 123 173 108 180 97C188 86 205 103 207 124Z"/>
+    <path d="M207 129C190 145 170 141 169 128C168 115 190 114 207 129Z"/>
+    <path d="M213 129C230 145 250 141 251 128C252 115 230 114 213 129Z"/>
+    <path d="M213 124C235 123 247 108 240 97C232 86 215 103 213 124Z"/>
+    <circle cx="210" cy="126" r="5"/>
+    <!-- Curved stem and delicate leaves -->
     <path d="M210 132C205 177 181 225 116 278"/>
-    <!-- Leaves along the stem -->
-    <path d="M191 177c-25-8-38-2-39 10 13 8 27 4 39-10z"/>
-    <path d="M190 178c-9 4-19 7-31 9"/>
-    <path d="M174 213c-3-24-15-34-27-27 0 14 10 24 27 27z"/>
-    <path d="M174 213c-8-8-15-16-22-27"/>
-    <path d="M151 246c-23-7-38 0-37 13 14 7 27 1 37-13z"/>
-    <path d="M151 246c-9 5-20 9-34 13"/>
+    <path d="M191 177c-25-8-38-2-39 10 13 8 27 4 39-10zM190 178c-9 4-19 7-31 9"/>
+    <path d="M174 213c-3-24-15-34-27-27 0 14 10 24 27 27zM174 213c-8-8-15-16-22-27"/>
+    <path d="M151 246c-23-7-38 0-37 13 14 7 27 1 37-13zM151 246c-9 5-20 9-34 13"/>
     <path d="M116 278c-16 10-29 18-45 24"/>
   </g>
   <text x="210" y="355" fill="#365B4A" font-family="Georgia,serif" font-size="49" letter-spacing="7" text-anchor="middle">MOMENTS</text>
