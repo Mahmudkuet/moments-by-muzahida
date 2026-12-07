@@ -43,6 +43,38 @@ async function loadPhotos() {
   }
   photos = data || [];
   renderGallery();
+  renderPhotoOfTheDay();
+}
+
+
+function renderPhotoOfTheDay() {
+  const section = $("photograph-of-the-day");
+  if (!section) return;
+  if (!photos.length) {
+    $("daily-card").hidden = true;
+    $("daily-empty").hidden = false;
+    $("daily-date").textContent = "";
+    return;
+  }
+
+  // Use UTC so every visitor sees the same photograph on the same calendar day.
+  const today = new Date().toISOString().slice(0, 10);
+  const dayNumber = Math.floor(Date.parse(today + "T00:00:00Z") / 86400000);
+  const orderedPhotos = [...photos].sort((a, b) =>
+    new Date(a.created_at) - new Date(b.created_at)
+  );
+  const featuredPhoto = orderedPhotos[dayNumber % orderedPhotos.length];
+  const featuredIndex = photos.findIndex(p => p.id === featuredPhoto.id);
+
+  $("daily-image").src = publicUrl(featuredPhoto.storage_path);
+  $("daily-image").alt = featuredPhoto.caption || "Photograph of the day";
+  $("daily-caption").textContent = featuredPhoto.caption || "A moment worth remembering.";
+  $("daily-date").textContent = new Date(today + "T00:00:00").toLocaleDateString("en", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+  });
+  $("daily-card").hidden = false;
+  $("daily-empty").hidden = true;
+  $("daily-view-link").onclick = () => openLightbox(featuredIndex);
 }
 
 function renderGallery() {
