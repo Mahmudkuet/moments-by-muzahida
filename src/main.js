@@ -17,6 +17,7 @@ let publicMap = null;
 let adminMap = null;
 let selectedMarker = null;
 let selectedCoordinates = null;
+const BANGLADESH_BOUNDS = L.latLngBounds([20.55, 88.00], [26.70, 92.75]);
 
 function message(id, text, error = false) {
   const el = $(id);
@@ -70,10 +71,10 @@ function popupContent(photo) {
 function renderPhotoMap() {
   const mapElement = $("photo-map");
   if (!mapElement || !window.L) return;
-  const located = photos.filter(p => Number.isFinite(Number(p.latitude)) && Number.isFinite(Number(p.longitude)));
+  const located = photos.filter(p => Number.isFinite(Number(p.latitude)) && Number.isFinite(Number(p.longitude)) && BANGLADESH_BOUNDS.contains([Number(p.latitude), Number(p.longitude)]));
   $("map-empty").hidden = located.length > 0;
   if (!publicMap) {
-    publicMap = L.map(mapElement, { scrollWheelZoom: false }).setView([23.8103, 90.4125], 5);
+    publicMap = L.map(mapElement, { scrollWheelZoom: false, maxBounds: BANGLADESH_BOUNDS, maxBoundsViscosity: 1, minZoom: 6 }).fitBounds(BANGLADESH_BOUNDS, { padding: [8, 8] });
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -96,12 +97,13 @@ function renderPhotoMap() {
 function initAdminLocationMap() {
   const mapElement = $("admin-location-map");
   if (!mapElement || !window.L || adminMap) return;
-  adminMap = L.map(mapElement).setView([23.8103, 90.4125], 6);
+  adminMap = L.map(mapElement, { maxBounds: BANGLADESH_BOUNDS, maxBoundsViscosity: 1, minZoom: 6 }).fitBounds(BANGLADESH_BOUNDS, { padding: [8, 8] });
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(adminMap);
   adminMap.on("click", event => {
+    if (!BANGLADESH_BOUNDS.contains(event.latlng)) return;
     selectedCoordinates = event.latlng;
     if (selectedMarker) selectedMarker.setLatLng(event.latlng);
     else selectedMarker = L.marker(event.latlng).addTo(adminMap);
