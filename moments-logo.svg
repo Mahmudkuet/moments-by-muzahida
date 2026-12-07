@@ -17,22 +17,22 @@
     <circle cx="210" cy="128" r="5" fill="#D6A64D" stroke="#A77A35" stroke-width="1.4"/>
     <!-- Organic leaves: varied silhouettes and naturally staggered placement -->
     <g stroke="#55765B" stroke-width="1.5">
-      <path d="M196 164C180 140 160 142 158 155C157 169 176 180 196 164Z" fill="#9BAF8B"/>
+      <path d="M196 164C183 145 164 140 159 151C154 164 171 177 196 164Z" fill="#9BAF8B"/>
       <path d="M160 155C173 158 185 161 195 164" fill="none" stroke="#55765B" stroke-width="1.1"/>
-      <path d="M190 188C200 165 220 158 229 169C237 183 215 197 190 188Z" fill="#6F8B68"/>
+      <path d="M190 188C199 169 217 159 226 166C237 176 219 193 190 188Z" fill="#6F8B68"/>
       <path d="M194 187C207 181 218 175 227 170" fill="none" stroke="#DCE4D3" stroke-width="1.1"/>
 
-      <path d="M180 211C159 190 141 194 143 207C145 222 165 227 180 211Z" fill="#B7C5A3"/>
+      <path d="M180 211C164 193 145 191 142 202C139 216 159 226 180 211Z" fill="#B7C5A3"/>
       <path d="M146 205C158 207 169 209 179 211" fill="none" stroke="#55765B" stroke-width="1.1"/>
-      <path d="M176 220C187 201 204 198 211 209C216 223 195 232 176 220Z" fill="#8FA77D"/>
+      <path d="M176 220C185 204 201 196 209 205C218 216 199 230 176 220Z" fill="#8FA77D"/>
       <path d="M180 219C191 215 201 211 209 209" fill="none" stroke="#DCE4D3" stroke-width="1.1"/>
 
-      <path d="M157 244C134 222 114 229 117 243C121 258 141 261 157 244Z" fill="#6F8B68"/>
+      <path d="M157 244C139 226 119 225 116 237C113 251 137 260 157 244Z" fill="#6F8B68"/>
       <path d="M120 241C133 242 145 243 156 244" fill="none" stroke="#DCE4D3" stroke-width="1.1"/>
-      <path d="M151 250C164 233 180 231 185 242C188 255 168 264 151 250Z" fill="#B7C5A3"/>
+      <path d="M151 250C162 236 177 229 184 237C192 248 171 262 151 250Z" fill="#B7C5A3"/>
       <path d="M155 249C166 246 176 243 183 242" fill="none" stroke="#55765B" stroke-width="1.1"/>
 
-      <path d="M136 267C116 250 99 256 103 269C108 282 126 281 136 267Z" fill="#9BAF8B"/>
+      <path d="M136 267C120 253 103 252 101 263C99 276 120 282 136 267Z" fill="#9BAF8B"/>
       <path d="M107 266C117 266 127 267 135 267" fill="none" stroke="#55765B" stroke-width="1.1"/>
     </g>
   </g>
