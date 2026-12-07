@@ -73,6 +73,34 @@ if ($("letter-form")) {
   });
 }
 
+/* Show only letters approved for public viewing */
+async function loadApprovedLetters() {
+  const list = $("public-letter-list");
+  if (!list) return;
+  const { data, error } = await supabase
+    .from("future_letters")
+    .select("id,letter,display_name,show_name,created_at")
+    .eq("status", "approved")
+    .order("created_at", { ascending: false });
+  if (error) {
+    list.innerHTML = '<p class="muted">Shared letters are temporarily unavailable.</p>';
+    return;
+  }
+  if (!data || !data.length) {
+    list.innerHTML = '<p class="muted">No letters have been shared yet. Be the first to leave a note for the future.</p>';
+    return;
+  }
+  list.innerHTML = data.map(item =>
+    '<article class="public-letter"><p class="public-letter-text">' +
+    escapeHtml(item.letter).replace(/\\n/g, "<br>") +
+    '</p>' +
+    (item.show_name && item.display_name
+      ? '<p class="public-letter-author">— ' + escapeHtml(item.display_name) + '</p>'
+      : '') +
+    '</article>'
+  ).join("");
+}
+
 async function loadPhotos() {
   const { data, error } = await supabase
     .from("photos")
@@ -478,4 +506,5 @@ if (isAdminPage) {
   });
 } else {
   loadPhotos();
+  loadApprovedLetters();
 }
