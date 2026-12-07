@@ -304,7 +304,61 @@ async function refreshSession() {
   if (session) {
     $("signed-in-as").textContent = session.user.email;
     await loadAdminPhotos();
+    await loadAdminLetters();
   }
+}
+
+
+async function loadAdminLetters() {
+  const list = $("admin-letter-list");
+  if (!list) return;
+  list.textContent = "Loading letters…";
+  const { data, error } = await supabase
+    .from("future_letters")
+    .select("id,letter,display_name,email,show_name,status,created_at")
+    .order("created_at", { ascending: false });
+  if (error) {
+    list.textContent = "Could not load letters: " + error.message;
+    return;
+  }
+  if (!data || !data.length) {
+    list.textContent = "No letters have been submitted yet.";
+    return;
+  }
+  list.innerHTML = data.map(item => {
+    const date = new Date(item.created_at).toLocaleString();
+    const who = item.display_name ? escapeHtml(item.display_name) : "Anonymous";
+    const emailLine = item.email ? '<p class="admin-letter-email">Private email: ' + escapeHtml(item.email) + '</p>' : "";
+    const actions = item.status === "pending"
+      ? '<button class="primary" data-letter-action="approved" data-letter-id="' + item.id + '">Approve</button><button class="quiet" data-letter-action="rejected" data-letter-id="' + item.id + '">Reject</button>'
+      : '<button class="quiet" data-letter-action="pending" data-letter-id="' + item.id + '">Move to pending</button>';
+    return '<article class="admin-letter"><div class="admin-letter-meta"><strong>' + who + '</strong><span>' + escapeHtml(date) + '</span><span class="letter-status status-' + item.status + '">' + item.status + '</span></div><p class="admin-letter-body">' + escapeHtml(item.letter).replace(/\n/g, "<br>") + '</p>' + emailLine + '<div class="admin-letter-actions">' + actions + '<button class="delete-photo" data-letter-delete="' + item.id + '">Delete</button></div></article>';
+  }).join("");
+  list.querySelectorAll("[data-letter-action]").forEach(button => {
+    button.addEventListener("click", () => updateLetterStatus(button.dataset.letterId, button.dataset.letterAction));
+  });
+  list.querySelectorAll("[data-letter-delete]").forEach(button => {
+    button.addEventListener("click", () => deleteLetter(button.dataset.letterDelete));
+  });
+}
+
+async function updateLetterStatus(id, status) {
+  const { error } = await supabase.from("future_letters").update({ status }).eq("id", id);
+  if (error) {
+    alert("Could not update this letter: " + error.message);
+    return;
+  }
+  await loadAdminLetters();
+}
+
+async function deleteLetter(id) {
+  if (!confirm("Permanently delete this letter?")) return;
+  const { error } = await supabase.from("future_letters").delete().eq("id", id);
+  if (error) {
+    alert("Could not delete this letter: " + error.message);
+    return;
+  }
+  await loadAdminLetters();
 }
 
 async function loadAdminPhotos() {
