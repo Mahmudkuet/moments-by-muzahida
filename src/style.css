@@ -337,3 +337,15 @@ footer{font-family:"DM Sans",sans-serif;font-weight:500;letter-spacing:.09em}
  .daily-caption-wrap{padding:26px 24px 30px}
  .daily-caption{font-size:22px;margin:12px 0 20px}
 }
+
+
+/* Mobile gallery carousel: one featured frame with softly faded previews */
+@media(max-width:700px){
+ .gallery-carousel{display:block;overflow:hidden;padding:0 7vw}
+ .gallery-grid{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0;scroll-behavior:smooth;scrollbar-width:none;padding:8px 0 18px}
+ .gallery-grid::-webkit-scrollbar{display:none}
+ .gallery-grid .photo-card{flex:0 0 82%;width:82%;min-width:0;aspect-ratio:4/5;margin:0!important;scroll-snap-align:center;opacity:.38;transform:scale(.94);transition:opacity .35s ease,transform .35s ease;box-shadow:none}
+ .gallery-grid .photo-card.is-focused{opacity:1;transform:scale(1)}
+ .gallery-grid .photo-card img{width:100%;height:100%;object-fit:cover}
+ .gallery-arrow{display:none}
+}
