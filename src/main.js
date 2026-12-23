@@ -400,12 +400,20 @@ async function loadAdminPhotos() {
     return;
   }
 
-  $("admin-photo-list").innerHTML = (data || []).map(p =>
-    '<div class="admin-photo"><img src="' + publicUrl(p.storage_path) +
-    '" alt=""><span>' + escapeHtml(p.caption || "Untitled") +
-    '</span><button class="delete-photo" data-delete="' + p.id +
-    '" data-path="' + encodeURIComponent(p.storage_path) + '">Delete</button></div>'
-  ).join("");
+  $("admin-photo-list").innerHTML = (data || []).map(p => {
+    const uploadedAt = p.created_at
+      ? new Date(p.created_at).toLocaleString("en-BD", {
+          day: "numeric", month: "short", year: "numeric",
+          hour: "numeric", minute: "2-digit", hour12: true,
+          timeZone: "Asia/Dhaka"
+        })
+      : "Time unavailable";
+    return '<div class="admin-photo"><img src="' + publicUrl(p.storage_path) +
+      '" alt=""><div class="admin-photo-info"><span>' + escapeHtml(p.caption || "Untitled") +
+      '</span><small>Uploaded: ' + escapeHtml(uploadedAt) +
+      '</small></div><button class="delete-photo" data-delete="' + p.id +
+      '" data-path="' + encodeURIComponent(p.storage_path) + '">Delete</button></div>';
+  }).join("");
 
   document.querySelectorAll("[data-delete]").forEach(button =>
     button.addEventListener("click", () =>
